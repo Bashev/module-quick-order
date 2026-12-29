@@ -14,15 +14,18 @@ class LineParser
      * A missing qty means 1. On a line split by a semicolon or a tab, a comma is a decimal separator ("SKU;2,5").
      * A qty that is not a number above 0 gives the SKU a quantity of 0, which the caller reports.
      *
+     * Line breaks are listed and the BOM removed as a string: \R and a trim() mask work on single bytes, which are
+     * also part of other UTF-8 characters.
+     *
      * @param string $text
      * @return array<string, float> qty by SKU, duplicates summed
      */
     public function parse(string $text): array
     {
         $lines = $invalid = [];
-        foreach (preg_split('/\R/', $text) ?: [] as $line) {
+        foreach (preg_split('/\r\n|\r|\n/', str_replace("\u{FEFF}", '', $text)) ?: [] as $line) {
             $columns = preg_split(preg_match('/[;\t]/', $line) ? '/[;\t]/' : '/,/', $line) ?: [''];
-            $sku = trim($columns[0], " \"'\u{FEFF}");
+            $sku = trim($columns[0], " \"'");
             if ($sku === '' || strcasecmp($sku, 'sku') === 0) {
                 continue;
             }
