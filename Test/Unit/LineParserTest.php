@@ -45,4 +45,15 @@ class LineParserTest extends TestCase
             array_map('floatval', (new LineParser())->parse("A,abc\nB,0\nC,-2\nD,3\nD,x\nE"))
         );
     }
+
+    /**
+     * A SKU keeps its last character, and stays on one line, whatever the UTF-8 bytes of its characters.
+     */
+    public function testNonAsciiSku(): void
+    {
+        $this->assertSame(
+            ['REF-crû' => 2.0, 'кабел' => 3.0, 'хлеб' => 1.0, 'Å-1' => 4.0],
+            array_map('floatval', (new LineParser())->parse("REF-crû,2\n\u{FEFF}кабел;3\rхлеб\r\nÅ-1,4"))
+        );
+    }
 }
