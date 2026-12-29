@@ -2,7 +2,9 @@
 
 All notable changes to this module are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-29
+
+Visitors who are not logged in no longer get the quick order by default, suggestions match the start of the SKU or name, and picking one previews the table at once.
 
 Upgrade: visitors who are not logged in no longer get the quick order by default. If your store relies on the default *Allowed Customer Groups* and must stay open to them, select *NOT LOGGED IN* (or *ALL GROUPS*) under *Stores > Configuration > Sales > Quick Order*, then flush the full page cache. A value already saved in the configuration is kept. On Hyvä, rebuild the theme's styles.
 
@@ -15,19 +17,21 @@ Upgrade: visitors who are not logged in no longer get the quick order by default
 ### Fixed
 
 - The preview showed some of the cart's messages in English (decimal quantity, maximum quantity...) on stores whose language pack does not translate them: the module now translates the cart's stock and quantity messages in its five languages. A language pack or theme that translates them still takes precedence.
+- The message of a sold-out product, "Product that you are trying to add is not available.", is translated too.
 - A line in error no longer shows a subtotal (an absurd quantity showed one in the millions).
 - *Preview* of a form without any SKU now says "Please enter at least one SKU." instead of showing the empty table again. Removing the last line of a preview (quantity set to 0) gives the empty form back, without that message.
-- A preview or an *Add to Cart* refused as a whole (over 200 SKUs, no SKU...) no longer empties the form: the page comes back with the error, the typed lines and the table rows (an uploaded file must be chosen again).
+- A preview or an *Add to Cart* refused as a whole (over 200 SKUs, no SKU...) no longer empties the form: the page comes back with the error, the typed lines and the table rows (an uploaded file must be chosen again). *Add to Cart* is only offered there if the table had already been previewed.
 - Picking a suggestion on a line whose quantity is 0 no longer previews the table, which removed that line: the focus goes to its quantity.
 - Clearing every SKU of a preview gives the empty form back, like setting their quantity to 0, instead of "Please enter at least one SKU."
 - On a phone, the price, stock, quantity and subtotal columns went off the screen: under 640 px the table shows one block per line, each value under its column label (Luma and Hyvä). On Hyvä, rebuild the theme's styles.
 - *Add to Cart* loads each product once instead of twice.
+- A SKU with non-ASCII characters, pasted or read from a CSV file, could be reported as unknown: one ending in a character such as `û` or `л` lost its last byte, and one containing `Å` or `х` was cut into two lines.
 
 ### Compatibility
 
-- CI runs on Mage-OS 4.0.0 instead of 3.6.0: the module still installs on Mage-OS 3.6 and Magento Open Source 2.4.9, but is no longer tested there. PHP 8.3 to 8.5, as before. Development tools: PHPUnit 12 or 13.4 depending on the PHP version, Magento Coding Standard 42, phpstan-magento 0.45, check-extension actions 9.1.0.
-- Luma, Hyvä Theme: the JSON answered to the suggestion list is unchanged (`[{sku, name}]`, 10 at most); run on Hyvä (Mage-OS 4.0.0), not on Luma. Hyvä Checkout, Loki Checkout: not applicable. Elasticsuite: suggestions still query the product collection in SQL.
-- Luma, Hyvä Theme: the table's cells carry their column label (`data-th`), which Luma's responsive tables already display; Hyvä gets the same layout from the module's Tailwind source. A theme that overrides `MageOS_QuickOrder::form.phtml` keeps the old layout. Run on Hyvä at 390 px wide (Mage-OS 4.0.0), not on Luma.
+- CI runs on Mage-OS 4.2.0 instead of 3.6.0: the module still installs on Mage-OS 3.6 and Magento Open Source 2.4.9, but is no longer tested there. PHP 8.3 to 8.5, as before. Development tools: PHPUnit 12 or 13.4 depending on the PHP version, Magento Coding Standard 42, phpstan-magento 0.45, check-extension actions 10.0.1.
+- Luma, Hyvä Theme: the JSON answered to the suggestion list is unchanged (`[{sku, name}]`, 10 at most); run on Hyvä and Luma (Mage-OS 4.1.0). Hyvä Checkout, Loki Checkout: not applicable. Elasticsuite: suggestions still query the product collection in SQL.
+- Luma, Hyvä Theme: the table's cells carry their column label (`data-th`), which Luma's responsive tables already display; Hyvä gets the same layout from the module's Tailwind source. A theme that overrides `MageOS_QuickOrder::form.phtml` keeps the old layout. Run on Hyvä and Luma at 390 px wide (Mage-OS 4.1.0).
 
 ## [1.3.0] - 2026-11-28
 
